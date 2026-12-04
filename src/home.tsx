@@ -6,6 +6,7 @@ import CardActionArea from "@mui/material/CardActionArea";
 import cars from "./data";
 
 interface carCardStats {
+  key: number;
   img: string;
   name: string;
   description: string;
@@ -13,7 +14,12 @@ interface carCardStats {
 
 const CarCard = (stats: carCardStats) => {
   return (
-    <Card sx={{ maxWidth: 365 }}>
+    <Card
+      sx={{
+        width: "80%", // Takes up 100% of its parent container
+        maxWidth: 500, // Prevents it from getting absurdly wide on huge monitors
+      }}
+    >
       <CardActionArea>
         <CardMedia
           component="img"
@@ -39,6 +45,7 @@ function Home() {
     <div className="flex flex-col items-center my-5 gap-y-10">
       {cars.map((car) => (
         <CarCard
+          key={car.id}
           img={car.imagePath}
           name={car.name}
           description={car.description}

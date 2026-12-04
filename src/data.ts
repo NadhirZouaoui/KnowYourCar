@@ -1,11 +1,8 @@
-import MG_image from "./assets/MG_image.webp";
-import jetta_image from "./assets/jetta_image.jpeg";
-import fiat_image from "./assets/fiat_image.jpg";
-
-enum Etat {
-  Ok,
-  Bientot,
+export enum Etat {
   Depasse,
+  Bientot,
+  Ok,
+  None,
 }
 interface reparation {
   typeReparation: string;
@@ -13,60 +10,78 @@ interface reparation {
   dateReparation: Date;
 }
 interface paimentObligatoire {
-  datePaiment: Date;
-  dateDelai: Date;
-  etat: Etat;
+  datePaiment: Date | null;
+  dateDelai: Date | null;
+}
+
+interface vidange extends paimentObligatoire {
+  kmPaiment: number;
+  kmDelai: number;
 }
 
 interface Car {
+  id: number;
   name: string;
   description: string;
   kilometrage: number;
   assurance: paimentObligatoire;
   vignette: paimentObligatoire;
   visiteTech: paimentObligatoire;
-  vidange: paimentObligatoire;
+  vidange: vidange;
   historique: reparation[];
   imagePath: string;
-  etatGeneral: Etat;
 }
 const cars: Car[] = [
   {
+    id: 0,
     name: "MG rx5",
     description: "MG li baba ma y7ebech ykhalini nsou9ha",
     kilometrage: 50000,
-    assurance: null,
-    vignette: null,
-    visiteTech: null,
-    vidange: null,
+    assurance: { dateDelai: null, datePaiment: null },
+    vignette: { dateDelai: null, datePaiment: null },
+    visiteTech: { dateDelai: null, datePaiment: null },
+    vidange: {
+      dateDelai: null,
+      datePaiment: null,
+      kmDelai: null,
+      kmPaiment: null,
+    },
     historique: null,
-    imagePath: MG_image,
-    etatGeneral: Etat.Ok,
+    imagePath: "./images/MG_image.webp",
   },
   {
+    id: 1,
     name: "VW jetta",
     description: "jetta ljamila",
-
     kilometrage: 300000,
-    assurance: null,
-    vignette: null,
-    visiteTech: null,
-    vidange: null,
+    assurance: { dateDelai: null, datePaiment: null },
+    vignette: { dateDelai: null, datePaiment: null },
+    visiteTech: { dateDelai: null, datePaiment: null },
+    vidange: {
+      dateDelai: null,
+      datePaiment: null,
+      kmDelai: null,
+      kmPaiment: null,
+    },
     historique: null,
-    imagePath: jetta_image,
-    etatGeneral: Etat.Ok,
+    imagePath: "../public/images/MG_image.webp",
   },
   {
+    id: 2,
     name: "fiat punto",
     description: "lfiat li heya a7sen karhba 3ana fi dar",
     kilometrage: 100000,
-    assurance: null,
-    vignette: null,
-    visiteTech: null,
-    vidange: null,
+    assurance: { dateDelai: null, datePaiment: null },
+    vignette: { dateDelai: null, datePaiment: null },
+    visiteTech: { dateDelai: null, datePaiment: null },
+    vidange: {
+      dateDelai: null,
+      datePaiment: null,
+      kmDelai: null,
+      kmPaiment: null,
+    },
     historique: null,
-    imagePath: fiat_image,
-    etatGeneral: Etat.Ok,
+    imagePath: "../public/images/MG_image.webp",
   },
 ];
 
