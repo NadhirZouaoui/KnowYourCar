@@ -4,6 +4,15 @@ export enum Etat {
   Ok,
   None,
 }
+
+export const CLASS_CSS_ETAT: Record<Etat, { cssClass: string; label: string }> =
+  {
+    [Etat.Depasse]: { cssClass: "depasseColor", label: "Délai dépassé" },
+    [Etat.Bientot]: { cssClass: "bientotColor", label: "Délai proche" },
+    [Etat.Ok]: { cssClass: "okColor", label: "Délai respecté" },
+    [Etat.None]: { cssClass: "noneColor", label: "Délai non spécifié" },
+  };
+
 interface reparation {
   typeReparation: string;
   detailReparation: string;
@@ -35,9 +44,9 @@ const cars: Car[] = [
   {
     id: 0,
     name: "MG rx5",
-    description: "MG li baba ma y7ebech ykhalini nsou9ha",
+    description: "",
     kilometrage: 50000,
-    assurance: { dateDelai: null, datePaiment: null },
+    assurance: { dateDelai: new Date(2026, 11, 31), datePaiment: null },
     vignette: { dateDelai: null, datePaiment: null },
     visiteTech: { dateDelai: null, datePaiment: null },
     vidange: {
@@ -47,14 +56,14 @@ const cars: Car[] = [
       kmPaiment: null,
     },
     historique: null,
-    imagePath: "./images/MG_image.webp",
+    imagePath: "/images/mg_image.png",
   },
   {
     id: 1,
     name: "VW jetta",
-    description: "jetta ljamila",
+    description: "",
     kilometrage: 300000,
-    assurance: { dateDelai: null, datePaiment: null },
+    assurance: { dateDelai: new Date(2026, 11, 1), datePaiment: null },
     vignette: { dateDelai: null, datePaiment: null },
     visiteTech: { dateDelai: null, datePaiment: null },
     vidange: {
@@ -64,14 +73,14 @@ const cars: Car[] = [
       kmPaiment: null,
     },
     historique: null,
-    imagePath: "../public/images/MG_image.webp",
+    imagePath: "/images/jetta_image.webp",
   },
   {
     id: 2,
     name: "fiat punto",
-    description: "lfiat li heya a7sen karhba 3ana fi dar",
+    description: "",
     kilometrage: 100000,
-    assurance: { dateDelai: null, datePaiment: null },
+    assurance: { dateDelai: new Date(2026, 11, 31), datePaiment: null },
     vignette: { dateDelai: null, datePaiment: null },
     visiteTech: { dateDelai: null, datePaiment: null },
     vidange: {
@@ -81,7 +90,7 @@ const cars: Car[] = [
       kmPaiment: null,
     },
     historique: null,
-    imagePath: "../public/images/MG_image.webp",
+    imagePath: "/images/fiat_image.png",
   },
 ];
 
