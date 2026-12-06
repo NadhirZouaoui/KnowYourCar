@@ -1,25 +1,49 @@
-import cars from "./data";
-import { addYear, getDaysLeft } from "./date";
+import { type Car, type echeance } from "./data";
+import { addYear, getDaysLeft, dateToIsoDate } from "./date";
 import { Etat } from "./data";
 const SOON_THRESHOLD_DAYS = 7;
 const KILOMETRAGE_DE_VIDANGE = 10000;
-type echeance = "assurance" | "vignette" | "visiteTech" | "vidange";
 
-export function payer(carId: number, typePaiment: echeance) {
-  const currentCarPaiment = cars[carId][typePaiment];
-  const today: Date = new Date();
-  currentCarPaiment.datePaiment = today;
-  currentCarPaiment.dateDelai = addYear(today);
+export function payer(
+  cars: Car[],
+  carId: number,
+  typePaiment: echeance,
+): Car[] {
+  const today: string = dateToIsoDate(new Date());
+  const nextYear: string = addYear(today);
+
+  return cars.map((car) => {
+    if (car.id !== carId) {
+      return car;
+    }
+
+    return {
+      ...car,
+      [typePaiment]: {
+        ...car[typePaiment],
+        datePaiment: today,
+        dateDelai: nextYear,
+      },
+    };
+  });
 }
 
-export function payerVidange(carId: number) {
-  payer(carId, "vidange");
-  const currentCar = cars[carId];
-  currentCar.vidange.kmPaiment = currentCar.kilometrage;
-  currentCar.vidange.kmDelai = currentCar.kilometrage + KILOMETRAGE_DE_VIDANGE;
+export function payerVidange(cars: Car[], carId: number) {
+  const payedCars = payer(cars, carId, "vidange");
+  return payedCars.map((car) => {
+    if (car.id !== carId) return car;
+    return {
+      ...car,
+      vidange: {
+        ...car.vidange,
+        kmPaiment: car.kilometrage,
+        kmDelai: car.kilometrage + KILOMETRAGE_DE_VIDANGE,
+      },
+    };
+  });
 }
 
-export function getEtat(dateDelai: Date | null) {
+export function getEtat(dateDelai: string | null) {
   if (dateDelai == null) return Etat.None;
   const daysLeft = getDaysLeft(dateDelai);
   if (daysLeft >= SOON_THRESHOLD_DAYS) return Etat.Ok;
@@ -29,7 +53,7 @@ export function getEtat(dateDelai: Date | null) {
 export function getEtatVidange(
   currentKM: number,
   KMChange: number,
-  dateDelai: Date,
+  dateDelai: string,
 ) {
   if (currentKM == null || KMChange == null) return Etat.None;
   const etatDate = getEtat(dateDelai);
@@ -43,11 +67,11 @@ export function getEtatVidange(
   return Math.min(etatKM, etatDate);
 }
 
-export function getEtatGeneral(carId: number): Etat {
-  const car = cars[carId];
+export function getEtatGeneral(car: Car): Etat {
   return Math.min(
     getEtat(car.assurance.dateDelai),
     getEtat(car.vignette.dateDelai),
     getEtat(car.visiteTech.dateDelai),
+    getEtatVidange(car.kilometrage, car.vidange.kmDelai, car.vidange.dateDelai),
   );
 }

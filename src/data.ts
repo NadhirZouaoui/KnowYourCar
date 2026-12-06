@@ -19,16 +19,17 @@ interface reparation {
   dateReparation: Date;
 }
 interface paimentObligatoire {
-  datePaiment: Date | null;
-  dateDelai: Date | null;
+  datePaiment: string | null;
+  dateDelai: string | null;
 }
 
 interface vidange extends paimentObligatoire {
-  kmPaiment: number;
-  kmDelai: number;
+  kmPaiment: number | null;
+  kmDelai: number | null;
 }
+export type echeance = "assurance" | "vignette" | "visiteTech" | "vidange";
 
-interface Car {
+export interface Car {
   id: number;
   name: string;
   description: string;
@@ -37,7 +38,7 @@ interface Car {
   vignette: paimentObligatoire;
   visiteTech: paimentObligatoire;
   vidange: vidange;
-  historique: reparation[];
+  historique: reparation[] | null;
   imagePath: string;
 }
 const cars: Car[] = [
@@ -46,7 +47,7 @@ const cars: Car[] = [
     name: "MG rx5",
     description: "",
     kilometrage: 50000,
-    assurance: { dateDelai: new Date(2026, 11, 31), datePaiment: null },
+    assurance: { dateDelai: "2025-02-11", datePaiment: null },
     vignette: { dateDelai: null, datePaiment: null },
     visiteTech: { dateDelai: null, datePaiment: null },
     vidange: {
@@ -63,7 +64,7 @@ const cars: Car[] = [
     name: "VW jetta",
     description: "",
     kilometrage: 300000,
-    assurance: { dateDelai: new Date(2026, 11, 1), datePaiment: null },
+    assurance: { dateDelai: "2026-12-06", datePaiment: null },
     vignette: { dateDelai: null, datePaiment: null },
     visiteTech: { dateDelai: null, datePaiment: null },
     vidange: {
@@ -80,14 +81,14 @@ const cars: Car[] = [
     name: "fiat punto",
     description: "",
     kilometrage: 100000,
-    assurance: { dateDelai: new Date(2026, 11, 31), datePaiment: null },
+    assurance: { dateDelai: "2026-12-31", datePaiment: null },
     vignette: { dateDelai: null, datePaiment: null },
     visiteTech: { dateDelai: null, datePaiment: null },
     vidange: {
       dateDelai: null,
       datePaiment: null,
-      kmDelai: null,
-      kmPaiment: null,
+      kmDelai: 99999,
+      kmPaiment: 0,
     },
     historique: null,
     imagePath: "/images/fiat_image.png",
