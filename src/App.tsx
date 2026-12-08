@@ -9,6 +9,7 @@ import { CarPage } from "./pages/carPage";
 
 function App() {
   const [hash, setHash] = useState(window.location.hash);
+  const [carsState, setCars] = useState<Car[]>(cars);
 
   useEffect(() => {
     const hundleHashChange = () => {
@@ -18,7 +19,6 @@ function App() {
     return () => window.removeEventListener("hashchange", hundleHashChange);
   }, []);
 
-  const [carsState, setCars] = useState<Car[]>(cars);
   const handlePaiment = (carId: number, typePaiment: echeance) => {
     setCars((prev) => {
       if (typePaiment == "vidange") return payerVidange(prev, carId);
@@ -27,12 +27,16 @@ function App() {
   };
 
   const currentRoute = route(hash);
+
+  let carId: number | null = null;
+  if (currentRoute.page == "car") carId = Number(currentRoute.id);
+
   return (
     <>
       {currentRoute.page === "home" ? (
         <Home cars={carsState} />
       ) : (
-        <CarPage payingFunction={() => handlePaiment(2, "vidange")} />
+        <CarPage onPay={handlePaiment} car={carsState[carId]} />
       )}
     </>
   );

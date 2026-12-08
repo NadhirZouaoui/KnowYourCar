@@ -47,8 +47,8 @@ const cars: Car[] = [
     name: "MG rx5",
     description: "",
     kilometrage: 50000,
-    assurance: { dateDelai: "2025-02-11", datePaiment: null },
-    vignette: { dateDelai: null, datePaiment: null },
+    assurance: { dateDelai: "2027-02-11", datePaiment: null },
+    vignette: { dateDelai: "2026-12-11", datePaiment: null },
     visiteTech: { dateDelai: null, datePaiment: null },
     vidange: {
       dateDelai: null,

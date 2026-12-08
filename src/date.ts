@@ -2,8 +2,8 @@ export function getDateToDisplay(date: string | null) {
   if (date == null) return "";
 
   const dateTypeDate = new Date(date);
-  const day = dateTypeDate.getDate();
-  const month = dateTypeDate.getMonth() + 1;
+  const day = String(dateTypeDate.getDate()).padStart(2, "0");
+  const month = String(dateTypeDate.getMonth() + 1).padStart(2, "0");
   const year = dateTypeDate.getFullYear();
 
   const dateToDisplay = `${day}/${month}/${year}`;
