@@ -5,14 +5,14 @@ const SOON_THRESHOLD_DAYS = 7;
 const KILOMETRAGE_DE_VIDANGE = 10000;
 
 export function payer(
-  cars: Car[],
+  initialCars: Car[],
   carId: number,
   typePaiment: echeance,
 ): Car[] {
   const today: string = dateToIsoDate(new Date());
   const nextYear: string = addYear(today);
 
-  return cars.map((car) => {
+  return initialCars.map((car) => {
     if (car.id !== carId) {
       return car;
     }
@@ -28,8 +28,8 @@ export function payer(
   });
 }
 
-export function payerVidange(cars: Car[], carId: number) {
-  const payedCars = payer(cars, carId, "vidange");
+export function payerVidange(initialCars: Car[], carId: number) {
+  const payedCars = payer(initialCars, carId, "vidange");
   return payedCars.map((car) => {
     if (car.id !== carId) return car;
     return {

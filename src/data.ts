@@ -41,7 +41,7 @@ export interface Car {
   historique: reparation[] | null;
   imagePath: string;
 }
-const cars: Car[] = [
+const initialCars: Car[] = [
   {
     id: 0,
     name: "MG rx5",
@@ -95,4 +95,4 @@ const cars: Car[] = [
   },
 ];
 
-export default cars;
+export default initialCars;

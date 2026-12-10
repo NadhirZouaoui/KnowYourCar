@@ -2,14 +2,14 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import Home from "./pages/home";
 import { route } from "./route";
-import cars from "./data";
 import { type Car, type echeance } from "./data";
 import { payer, payerVidange } from "./logic";
 import { CarPage } from "./pages/carPage";
+import loadCars, { saveCars } from "./storage";
 
 function App() {
   const [hash, setHash] = useState(window.location.hash);
-  const [carsState, setCars] = useState<Car[]>(cars);
+  const [carsState, setCars] = useState<Car[]>(loadCars);
 
   useEffect(() => {
     const hundleHashChange = () => {
@@ -18,6 +18,10 @@ function App() {
     window.addEventListener("hashchange", hundleHashChange);
     return () => window.removeEventListener("hashchange", hundleHashChange);
   }, []);
+
+  useEffect(() => {
+    saveCars(carsState);
+  }, [carsState]);
 
   const handlePaiment = (carId: number, typePaiment: echeance) => {
     setCars((prev) => {
