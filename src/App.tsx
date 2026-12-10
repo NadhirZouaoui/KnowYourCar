@@ -10,6 +10,7 @@ import loadCars, { saveCars } from "./storage";
 function App() {
   const [hash, setHash] = useState(window.location.hash);
   const [carsState, setCars] = useState<Car[]>(loadCars);
+  const [previousCars, setPreviousCars] = useState<Car[] | null>(null);
 
   useEffect(() => {
     const hundleHashChange = () => {
@@ -24,10 +25,17 @@ function App() {
   }, [carsState]);
 
   const handlePaiment = (carId: number, typePaiment: echeance) => {
-    setCars((prev) => {
-      if (typePaiment == "vidange") return payerVidange(prev, carId);
-      return payer(prev, carId, typePaiment);
-    });
+    setPreviousCars(carsState);
+    setCars(
+      typePaiment == "vidange"
+        ? payerVidange(carsState, carId)
+        : payer(carsState, carId, typePaiment),
+    );
+  };
+
+  const handleUndoPaiment = () => {
+    if (previousCars) setCars(previousCars);
+    setPreviousCars(null);
   };
 
   const currentRoute = route(hash);
@@ -41,6 +49,14 @@ function App() {
         <Home cars={carsState} />
       ) : (
         <CarPage onPay={handlePaiment} car={carsState[carId]} />
+      )}
+      {previousCars !== null && (
+        <button
+          onClick={handleUndoPaiment}
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 px-5 py-3 rounded-full bg-black/80 text-white text-sm font-semibold shadow-lg active:scale-95 transition cursor-pointer"
+        >
+          Annuler le dernier paiement
+        </button>
       )}
     </>
   );
