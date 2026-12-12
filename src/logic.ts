@@ -4,6 +4,22 @@ import { Etat } from "./data";
 const SOON_THRESHOLD_DAYS = 7;
 const KILOMETRAGE_DE_VIDANGE = 10000;
 
+export function setKilometrage(
+  cars: Car[],
+  carId: number,
+  kilometrageInput: number,
+): Car[] {
+  return cars.map((car) => {
+    if (
+      car.id !== carId ||
+      car.kilometrage > kilometrageInput ||
+      isNaN(kilometrageInput)
+    )
+      return car;
+    else return { ...car, kilometrage: kilometrageInput };
+  });
+}
+
 export function payer(
   initialCars: Car[],
   carId: number,

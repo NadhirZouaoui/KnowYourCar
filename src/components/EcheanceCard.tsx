@@ -61,7 +61,7 @@ export function EcheanceCard({ car, echeance, onPay }: EcheanceCardProps) {
 
   return (
     <div
-      className={`w-full px-4 py-4 rounded-3xl shadow-md flex items-center gap-4 ${CLASS_CSS_ETAT[etat].cssClass}`}
+      className={`w-full px-4 py-2 rounded-3xl shadow-md flex items-center gap-4 ${CLASS_CSS_ETAT[etat].cssClass}`}
     >
       {/* icône du type d'échéance */}
       <div className="shrink-0 w-14 h-14 rounded-2xl bg-white/50 flex items-center justify-center">

@@ -3,7 +3,7 @@ import "./App.css";
 import Home from "./pages/home";
 import { route } from "./route";
 import { type Car, type echeance } from "./data";
-import { payer, payerVidange } from "./logic";
+import { payer, payerVidange, setKilometrage } from "./logic";
 import { CarPage } from "./pages/carPage";
 import loadCars, { saveCars } from "./storage";
 
@@ -26,16 +26,20 @@ function App() {
 
   const handlePaiment = (carId: number, typePaiment: echeance) => {
     setPreviousCars(carsState);
-    setCars(
+    setCars((prev) =>
       typePaiment == "vidange"
-        ? payerVidange(carsState, carId)
-        : payer(carsState, carId, typePaiment),
+        ? payerVidange(prev, carId)
+        : payer(prev, carId, typePaiment),
     );
   };
 
   const handleUndoPaiment = () => {
     if (previousCars) setCars(previousCars);
     setPreviousCars(null);
+  };
+
+  const handleKmChange = (carId: number, kilometrageInput: number) => {
+    setCars((prev) => setKilometrage(prev, carId, kilometrageInput));
   };
 
   const currentRoute = route(hash);
@@ -48,7 +52,11 @@ function App() {
       {currentRoute.page === "home" ? (
         <Home cars={carsState} />
       ) : (
-        <CarPage onPay={handlePaiment} car={carsState[carId]} />
+        <CarPage
+          onKmChange={handleKmChange}
+          onPay={handlePaiment}
+          car={carsState[carId]}
+        />
       )}
       {previousCars !== null && (
         <button
