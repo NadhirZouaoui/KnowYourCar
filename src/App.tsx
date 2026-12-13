@@ -44,9 +44,6 @@ function App() {
 
   const currentRoute = route(hash);
 
-  let carId: number | null = null;
-  if (currentRoute.page == "car") carId = Number(currentRoute.id);
-
   return (
     <>
       {currentRoute.page === "home" ? (
@@ -55,7 +52,7 @@ function App() {
         <CarPage
           onKmChange={handleKmChange}
           onPay={handlePaiment}
-          car={carsState[carId]}
+          car={carsState[Number(currentRoute.id)]}
         />
       )}
       {previousCars !== null && (

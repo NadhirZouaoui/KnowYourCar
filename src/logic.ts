@@ -26,7 +26,7 @@ export function payer(
   typePaiment: echeance,
 ): Car[] {
   const today: string = dateToIsoDate(new Date());
-  const nextYear: string = addYear(today);
+  const nextYear = addYear(today);
 
   return initialCars.map((car) => {
     if (car.id !== carId) {
@@ -62,15 +62,16 @@ export function payerVidange(initialCars: Car[], carId: number) {
 export function getEtat(dateDelai: string | null) {
   if (dateDelai == null) return Etat.None;
   const daysLeft = getDaysLeft(dateDelai);
+  if (daysLeft == null) return Etat.None;
   if (daysLeft >= SOON_THRESHOLD_DAYS) return Etat.Ok;
   if (daysLeft >= 0) return Etat.Bientot;
   return Etat.Depasse;
 }
 export function getEtatVidange(
   currentKM: number,
-  KMChange: number,
-  dateDelai: string,
-) {
+  KMChange: number | null,
+  dateDelai: string | null,
+): Etat {
   if (currentKM == null || KMChange == null) return Etat.None;
   const etatDate = getEtat(dateDelai);
   let etatKM: Etat = Etat.None;

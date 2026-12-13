@@ -32,7 +32,7 @@ export function CarPage(props: carPageProps) {
         car={props.car}
         handleChange={props.onKmChange}
         handleAnnuler={toggleKmPopUp}
-        handleValider={() => {
+        handlePayer={() => {
           props.onPay(car.id, "vidange");
           toggleKmPopUp();
         }}
