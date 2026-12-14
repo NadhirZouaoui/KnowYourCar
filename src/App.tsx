@@ -2,8 +2,14 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import Home from "./pages/home";
 import { route } from "./route";
-import { type Car, type echeance } from "./data";
-import { payer, payerVidange, setKilometrage } from "./logic";
+import { type Car, type echeance, type reparation } from "./data";
+import {
+  addRepair,
+  payer,
+  payerVidange,
+  removeRepair,
+  setKilometrage,
+} from "./logic";
 import { CarPage } from "./pages/carPage";
 import loadCars, { saveCars } from "./storage";
 
@@ -42,6 +48,16 @@ function App() {
     setCars((prev) => setKilometrage(prev, carId, kilometrageInput));
   };
 
+  const handleAddRepair = (carId: number, repair: reparation) => {
+    setCars((prev) => addRepair(prev, carId, repair));
+    setPreviousCars(null);
+  };
+
+  const handleRemoveRepair = (carId: number, repair: reparation) => {
+    setCars((prev) => removeRepair(prev, carId, repair));
+    setPreviousCars(null);
+  };
+
   const currentRoute = route(hash);
 
   return (
@@ -52,6 +68,8 @@ function App() {
         <CarPage
           onKmChange={handleKmChange}
           onPay={handlePaiment}
+          onAddRepair={handleAddRepair}
+          onRemoveRepair={handleRemoveRepair}
           car={carsState[Number(currentRoute.id)]}
         />
       )}

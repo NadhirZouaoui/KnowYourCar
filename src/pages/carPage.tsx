@@ -1,14 +1,23 @@
-import { type Car, type echeance, CLASS_CSS_ETAT } from "../data";
+import {
+  type Car,
+  type echeance,
+  type reparation,
+  CLASS_CSS_ETAT,
+} from "../data";
 import { getEtatGeneral } from "../logic";
 import { ChevronLeft } from "lucide-react";
 import { EcheanceCard } from "../components/EcheanceCard";
 import { useState } from "react";
 import KmUpdatePopUp from "../components/KmUpdatePopUp";
+import RepairHistory from "../components/RepairHistory";
+import RepairAddPopUp from "../components/RepairPopUp";
 
 interface carPageProps {
   car: Car;
   onPay: (carId: number, typePaiment: echeance) => void;
+  onRemoveRepair: (carId: number, repair: reparation) => void;
   onKmChange: (carId: number, kilometrageInput: number) => void;
+  onAddRepair: (carId: number, repair: reparation) => void;
 }
 
 const echeances: echeance[] = [
@@ -23,13 +32,16 @@ export function CarPage(props: carPageProps) {
   const etatGeneral = getEtatGeneral(car);
 
   const [kmPopUp, setKmPopUp] = useState(false);
+  const [repairPopUp, setRepairPopUp] = useState(false);
+
   const toggleKmPopUp = () => setKmPopUp(!kmPopUp);
+  const toggleRepairPopUp = () => setRepairPopUp(!repairPopUp);
 
   return (
     <>
       <KmUpdatePopUp
         isOpen={kmPopUp}
-        car={props.car}
+        car={car}
         handleChange={props.onKmChange}
         handleAnnuler={toggleKmPopUp}
         handlePayer={() => {
@@ -92,6 +104,23 @@ export function CarPage(props: carPageProps) {
               );
             })}
           </div>
+
+          {/* réparations */}
+          <RepairHistory
+            car={car}
+            handleShowPopUp={toggleRepairPopUp}
+            handleRemove={(repair) => props.onRemoveRepair(car.id, repair)}
+          />
+          <RepairAddPopUp
+            isOpen={repairPopUp}
+            handleTogglePopUp={toggleRepairPopUp}
+            handleAddRepair={(repair: reparation) => {
+              props.onAddRepair(car.id, repair);
+            }}
+            handleKmChange={(kmInput: number) =>
+              props.onKmChange(car.id, kmInput)
+            }
+          />
         </div>
       </div>
     </>

@@ -13,10 +13,11 @@ export const CLASS_CSS_ETAT: Record<Etat, { cssClass: string; label: string }> =
     [Etat.None]: { cssClass: "noneColor", label: "Délai non spécifié" },
   };
 
-interface reparation {
+export interface reparation {
   typeReparation: string;
   detailReparation: string;
-  dateReparation: Date;
+  dateReparation: string;
+  km: number;
 }
 interface paimentObligatoire {
   datePaiment: string | null;
@@ -38,7 +39,7 @@ export interface Car {
   vignette: paimentObligatoire;
   visiteTech: paimentObligatoire;
   vidange: vidange;
-  historique: reparation[] | null;
+  historique: reparation[];
   imagePath: string;
 }
 const initialCars: Car[] = [
@@ -56,7 +57,7 @@ const initialCars: Car[] = [
       kmDelai: null,
       kmPaiment: null,
     },
-    historique: null,
+    historique: [],
     imagePath: "/images/mg_image.png",
   },
   {
@@ -73,7 +74,7 @@ const initialCars: Car[] = [
       kmDelai: null,
       kmPaiment: null,
     },
-    historique: null,
+    historique: [],
     imagePath: "/images/jetta_image.webp",
   },
   {
@@ -90,7 +91,7 @@ const initialCars: Car[] = [
       kmDelai: 99999,
       kmPaiment: 0,
     },
-    historique: null,
+    historique: [],
     imagePath: "/images/fiat_image.png",
   },
 ];

@@ -1,6 +1,6 @@
 import initialCars from "./data";
 import { type Car } from "./data";
-const KEY = "cars-v1";
+const KEY = "cars-v2";
 
 export default function loadCars(): Car[] {
   try {

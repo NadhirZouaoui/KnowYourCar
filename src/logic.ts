@@ -1,4 +1,4 @@
-import { type Car, type echeance } from "./data";
+import { type Car, type echeance, type reparation } from "./data";
 import { addYear, getDaysLeft, dateToIsoDate } from "./date";
 import { Etat } from "./data";
 const SOON_THRESHOLD_DAYS = 7;
@@ -17,6 +17,33 @@ export function setKilometrage(
     )
       return car;
     else return { ...car, kilometrage: kilometrageInput };
+  });
+}
+
+export function addRepair(
+  initialCars: Car[],
+  carId: number,
+  repair: reparation,
+): Car[] {
+  return initialCars.map((car) => {
+    if (car.id !== carId) return car;
+    else {
+      return {
+        ...car,
+        historique: [...car.historique, repair],
+      };
+    }
+  });
+}
+
+export function removeRepair(
+  cars: Car[],
+  carId: number,
+  repair: reparation,
+): Car[] {
+  return cars.map((car) => {
+    if (car.id !== carId) return car;
+    return { ...car, historique: car.historique.filter((r) => r !== repair) };
   });
 }
 
